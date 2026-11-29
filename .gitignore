@@ -3,3 +3,21 @@
 # engine-generated types
 mods/*/.claude-plugin/types/
 node_modules/
+
+# third-party slash commands (elementalsouls/Claude-BugHunter)
+/commands/autopilot.md
+/commands/bh-triage.md
+/commands/chain.md
+/commands/diff.md
+/commands/hunt.md
+/commands/intel.md
+/commands/memory-gc.md
+/commands/pickup.md
+/commands/recon.md
+/commands/remember.md
+/commands/report.md
+/commands/scope.md
+/commands/surface.md
+/commands/token-scan.md
+/commands/validate.md
+/commands/web3-audit.md
