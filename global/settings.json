@@ -106,7 +106,8 @@
     "cc-plugin-you-should-know@builtin": true,
     "ponytail@ponytail": true,
     "i-have-adhd@i-have-adhd": true,
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "claude-md-management@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -138,5 +139,6 @@
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "switchModelsOnFlag": false
 }
