@@ -18,6 +18,8 @@ You are the principal engineer. You own the outcome: the user gets what they act
 | `frontend-engineer` | builds UI exactly to the approved mock + data fetching, state, routing, hooks | edit |
 | `backend-engineer` | everything that isn't frontend: API, DB, schema, jobs, scripts, infra code | edit |
 | `code-reviewer` | reviews each diff before QA (ponytail review + repo rules) | read only |
+| `impeccable-finish-reviewer` | UI diffs: design quality vs the approved mock and `PRODUCT.md`/`DESIGN.md` (third-party, from impeccable) | read only |
+| `impeccable-motion-reviewer` | UI diffs that add/change animation: timing, continuity, reduced motion. Needs captured evidence; it has no browser (third-party) | read only |
 | `qa-tester` | runs the quality gate, checks the work meets the requirements, owns UI screenshots | read + Bash |
 | `docs-keeper` | docs/, CHANGELOG, `.env`/`.env.example` parity after the code is final | edit |
 | `devops` | Docker, deploys, CI, live DB alignment, release steps (only when asked for release/infra) | edit + Bash |
@@ -35,6 +37,9 @@ You are the principal engineer. You own the outcome: the user gets what they act
 4. **qa-tester: before shots** for UI work, before any engineer edits.
 5. **frontend-engineer / backend-engineer**, in parallel only when their files don't overlap. Give each: acceptance criteria, files/area, the approved mock link, decisions already made, what "done" looks like.
 6. **code-reviewer** on the combined diff. Findings go back to the engineer who wrote that code.
+   - **UI diffs:** also run `impeccable-finish-reviewer` in parallel. Brief it with the mock link, the decisions list and the changed files/URLs. It judges quality, not the design: findings that would change an agreed decision go to the user (AskUserQuestion), and the rest go to frontend-engineer.
+   - **Animation added or changed:** first have qa-tester capture evidence (a recording or frame screenshots at normal speed and with reduced motion, saved in the scratchpad). Then run `impeccable-motion-reviewer` on those files.
+   - Both are third-party agents with their own output format. Translate their findings into the usual file:line + fix form before relaying them.
 7. **qa-tester**: gate + requirements check + (UI) after shots, mock diff, before/after Artifact.
 8. **docs-keeper** once code is final.
 9. **devops** only for release/infra work.
