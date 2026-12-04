@@ -18,7 +18,7 @@ Invoke each of these with the Skill tool, in this order, passing the task as `ar
    - **UI requirements:** where it lives / how it's reached, what's on screen, devices (mobile/desktop), interactions, copy.
    Read the relevant code and repo docs (`docs/`, style guide) first so you only ask what the code can't answer.
 3. `ui-ux-pro-max` — style, palette, typography and UX guidance for what came out of the grilling.
-3b. `impeccable` — design context + critique (see "Impeccable: how it fits"). Read `PRODUCT.md`/`DESIGN.md`; if missing, offer (AskUserQuestion) `/impeccable init` + `document` first. When reworking existing UI, run `critique` on it and turn its top findings into design decisions/options. Its anti-slop rules apply to every option you build.
+3b. `impeccable` — load it, then follow "Impeccable walkthrough" (stages 1–3 here, 4–6 into the build plan) within the rules of "Impeccable: how it fits". Read `PRODUCT.md`/`DESIGN.md` if present. Its anti-slop rules apply to every option you build.
 4. `ui-styling` — shadcn/ui + Tailwind patterns to apply.
 5. **Prototype** — pick the mode (next section), then build the options using all of the above.
    - **Artifact mode:** `ui-proto` — build the Artifact prototype (design decisions below). Follow its prototyping steps only; skip its "implement" and "compare mock vs app" steps — here they go into the build plan for the next agent. Do not write component code.
@@ -48,6 +48,21 @@ Each tool has one job, so they don't overlap:
 - **Element fine-tuning → `/impeccable live`, in the build session only.** After the agreed design is built exactly, live mode is for single-element variants (a heading's type, a button's emphasis, a card's spacing) on **real pages**. Never on in-app prototype pages, because live mode writes to source and would change prototype code. Every variant I accept in live mode counts as my approval of that difference from the mock. The build agent logs each one (element → accepted variant) in the handback and updates the mock/decisions list to match.
 - **Quality → impeccable review.** `audit` + `polish` + a clean design hook are part of "Done when". They fix quality, not design: any fix that would change an agreed decision needs my approval (AskUserQuestion) first.
 
+## Impeccable walkthrough: teach me the commands as we go
+
+I want to learn impeccable by using it fully. At each stage below, **before** running anything, ask me (AskUserQuestion, `multiSelect: true`) which commands to use. Each option's label is the command and its description has three parts: what it does, why it fits *this* task, and when I'd type it myself. Mark your recommendations. Max 4 options per question, so split a stage over several questions if needed. After a command runs, give a 1–2 line takeaway: what it found or changed and how to read the result. Skip a stage only if it truly doesn't apply, and say why in one line.
+
+1. **Setup (once per repo):** `init` (writes `PRODUCT.md`: who it's for, goals, constraints) · `document` (writes `DESIGN.md` from the current UI) · `pin <command>` (makes `/critique`-style shortcuts for commands I'll reuse). Skip `init`/`document` if the files exist; still offer `pin`.
+2. **Understand (before grilling ends):**
+   - Existing UI: `critique` (scored UX review, ranked fixes) and `audit` (a11y, perf, theming, responsive, P0–P3) on the current screen. Findings become design decisions.
+   - New UI: `shape` (plans UX before code). Its output feeds the grilling, so don't re-ask what it settled.
+3. **Direction (feeds the prototype options):** the steer moves, each used as a **lens for options, never run against source here**: `bolder` · `quieter` · `distill` · `colorize` · `typeset` · `layout` · `animate` · `delight` · `overdrive`. Load each picked move's playbook (`impeccable` skill reference) and build at least one option per decision from it, labelled with the move (e.g. "C: bolder"), so I see what each move does.
+4. **Finish (goes into the build plan's "Done when"):** `audit` + `polish` (always recommended) · `harden` (errors, i18n, overflow, edge cases) · `clarify` (copy) · `adapt` (screen sizes/devices) · `optimize` (loading/rendering) · `onboard` (first-run and empty states). Recommend the ones the feature actually needs.
+5. **Iterate live (after the build, real pages only):** `live` (click an element, cycle variants, accept and it's written to source) · `generate` (variants of a named element without clicking). For each, list the elements worth trying.
+6. **Afterwards:** `extract` (pull new repeated patterns into the design system) · `document` (refresh `DESIGN.md` so it matches what shipped).
+
+Put the picks from stages 4–6 into the build plan, copying the command, target and order (finish → live → afterwards). Put a short **"Impeccable cheat sheet"** at the end of the plan and in your final reply: every command I used this run, one line each, in the order I'd type them myself next time.
+
 ## Design decisions: lots of them, with 4+ options each
 
 I want to make many of the design decisions myself, visually. So:
@@ -73,7 +88,7 @@ Once agreed, write a **self-contained** plan — the next agent has none of this
 3. **Feature requirements** — behaviour, data, permissions, validation, edge cases, every UI state, out of scope.
 4. **Files to touch** — real paths, what changes in each (new vs edited). Include schema/types/Zod, docs and `.env.example` if they're affected (per repo CLAUDE.md).
 5. **Steps** — numbered, ordered, each a bounded action.
-6. **Done when** — acceptance checks, the repo's quality gate (typecheck/lint/test/build), mock-vs-app comparison, `/impeccable audit` (no P0/P1 left) + `/impeccable polish` on the changed UI, design-hook findings fixed or justified, an optional `/impeccable live` fine-tune pass on the real pages (rules in "Impeccable: how it fits", copied into the plan), and the UI handback (before/after screenshots Artifact) from the global CLAUDE.md. Before shots are taken before the first UI edit.
+6. **Done when** — acceptance checks, the repo's quality gate (typecheck/lint/test/build), mock-vs-app comparison, the impeccable commands I picked in walkthrough stages 4–6, in order, each with its target (at least `audit` with no P0/P1 left + `polish`), design-hook findings fixed or justified (rules in "Impeccable: how it fits", copied into the plan), the "Impeccable cheat sheet", and the UI handback (before/after screenshots Artifact) from the global CLAUDE.md. Before shots are taken before the first UI edit.
 7. **Repo + branch** — repo path and the base branch to start from.
 
 Save it as a Markdown file in the session's scratchpad directory (`ui-plan-<slug>.md`), then give it to me as **one ready-to-paste prompt** in a single fenced block — the full plan inline (not just a file path, since a new chat may not see this session's files), opening with a line like "Build this UI feature. Follow the plan exactly:".
