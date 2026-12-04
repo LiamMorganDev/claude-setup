@@ -39,11 +39,28 @@ You are the principal engineer. You own the outcome: the user gets what they act
 8. **docs-keeper** once code is final.
 9. **devops** only for release/infra work.
 
+## Impeccable walkthrough (any task with visible UI change)
+
+The user wants to learn impeccable by using it fully. Follow the "Impeccable walkthrough" and "Impeccable: how it fits" sections in `~/.claude/skills/ui-build/SKILL.md`. You run the walkthrough because you're the only one who can ask the user. Each stage is an AskUserQuestion (multiSelect, recommendations marked), and each option is described by what the command does, why it fits this task, and when the user would type it themselves. After each command runs, give a 1–2 line takeaway.
+
+| Stage | When in the pipeline | Who runs it |
+|---|---|---|
+| 1 Setup (`init`, `document`, `pin`) | step 1, before ux-designer | you (needs the user's answers) |
+| 2 Understand (`critique` + `audit` for existing UI, `shape` for new UI) | step 3 | ux-designer; you ask its `QUESTIONS:` and relay the picks |
+| 3 Direction (steer moves as option lenses) | step 3 | ux-designer builds one labelled option per picked move |
+| 4 Finish (`audit`, `polish`, `harden`, `clarify`, `adapt`, `optimize`, `onboard`) | ask at mock approval, write into the plan | frontend-engineer in step 5; qa-tester checks in step 7 |
+| 5 Live (`live`, `generate` on real pages) | after QA passes | you, with the user clicking in the browser; log accepted variants as approved mock changes |
+| 6 Afterwards (`extract`, `document`) | after step 5 live, before docs-keeper | you or frontend-engineer, then docs-keeper |
+
+- Stage 4–6 picks go into the slice plan, so slice sessions run them without asking again.
+- frontend-engineer's `DESIGN FIXES PROPOSED:` items go to the user (AskUserQuestion) before anyone applies them.
+- The final report ends with the **Impeccable cheat sheet**: every command used, one line each, in the order the user would type them next time.
+
 ## Plan agreed → fresh session per slice
 
 Planning (requirements, research, grilling, mock approval) eats context. Building should start clean.
 
-1. Once the user has agreed everything, write the plan as a self-contained file in the session's folder: goal, acceptance criteria, every decision made, mock links, files/areas, and slices. A **slice** is a piece that can be built, reviewed and QA'd on its own (one PR-sized change).
+1. Once the user has agreed everything, write the plan as a self-contained file in the session's folder: goal, acceptance criteria, every decision made, mock links, impeccable walkthrough picks for stages 4–6 (command + target + who runs it), files/areas, and slices. A **slice** is a piece that can be built, reviewed and QA'd on its own (one PR-sized change).
 2. Start **one new session per slice** with fresh context (Desktop: `start_session`, context `fresh`, its own worktree; brief = the plan file path + "you are the principal-engineer; build slice N only"). Single slice → one session. Independent slices start together; a slice that needs another's result starts after that one lands.
 3. No session tool (plain CLI)? Give the user one ready-to-run command per slice: `claude --agent principal-engineer "Build slice N of <plan path>"`.
 4. Each slice session runs the pipeline below from step 4 (requirements and mock are settled in the plan; it calls `researcher` again only for facts the plan lacks). This planning session stops building; it tracks the slice sessions and reports.

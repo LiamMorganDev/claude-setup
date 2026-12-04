@@ -21,3 +21,6 @@ node_modules/
 /commands/token-scan.md
 /commands/validate.md
 /commands/web3-audit.md
+
+# third-party agents installed by impeccable (pbakaus/impeccable, Apache-2.0)
+/agents/impeccable-*.md
