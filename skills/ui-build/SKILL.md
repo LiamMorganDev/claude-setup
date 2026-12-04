@@ -18,6 +18,7 @@ Invoke each of these with the Skill tool, in this order, passing the task as `ar
    - **UI requirements:** where it lives / how it's reached, what's on screen, devices (mobile/desktop), interactions, copy.
    Read the relevant code and repo docs (`docs/`, style guide) first so you only ask what the code can't answer.
 3. `ui-ux-pro-max` — style, palette, typography and UX guidance for what came out of the grilling.
+3b. `impeccable` — design context + critique (see "Impeccable: how it fits"). Read `PRODUCT.md`/`DESIGN.md`; if missing, offer (AskUserQuestion) `/impeccable init` + `document` first. When reworking existing UI, run `critique` on it and turn its top findings into design decisions/options. Its anti-slop rules apply to every option you build.
 4. `ui-styling` — shadcn/ui + Tailwind patterns to apply.
 5. **Prototype** — pick the mode (next section), then build the options using all of the above.
    - **Artifact mode:** `ui-proto` — build the Artifact prototype (design decisions below). Follow its prototyping steps only; skip its "implement" and "compare mock vs app" steps — here they go into the build plan for the next agent. Do not write component code.
@@ -37,6 +38,15 @@ The options are built inside the real app, with real data and the app's own comp
 - Because this needs code, the flow is: grill → write a **prototype build plan** (decisions, options, data states, files, per `docs/PROTOTYPES.md`) → start it in a new session (see "Optional: start it in a new session") → I review the prototype and send back the picks URL → the agreement gate → a **promotion build plan** that moves the picked options into the real pages and archives the prototype.
 - In the agreement gate, the prototype URL with my picks replaces the "final mock" Artifact as the spec.
 - **Always give me the link.** Every time you ask me about picks or the prototype (each AskUserQuestion, the agreement gate, the handback), include the clickable prototype page URL with the current/default picks in the query (e.g. `<app URL>/admin/prototypes/<slug>?layout=b&…`; the local dev URL while it isn't deployed, plus the live URL once it is), in the question text itself so I can open it from the dialog.
+
+## Impeccable: how it fits
+
+Each tool has one job, so they don't overlap:
+
+- **Structure → prototype (this skill).** Layout, navigation, card vs list, density, states, flows: decided in the in-app prototype or Artifact, with picks. Never use `/impeccable live` or `generate` for these.
+- **Context → impeccable files.** `PRODUCT.md`/`DESIGN.md` feed the grilling and options (don't re-ask what they answer). The repo's style guide wins on conflict, and if `DESIGN.md` disagrees with it, flag it.
+- **Element fine-tuning → `/impeccable live`, in the build session only.** After the agreed design is built exactly, live mode is for single-element variants (a heading's type, a button's emphasis, a card's spacing) on **real pages**. Never on in-app prototype pages, because live mode writes to source and would change prototype code. Every variant I accept in live mode counts as my approval of that difference from the mock. The build agent logs each one (element → accepted variant) in the handback and updates the mock/decisions list to match.
+- **Quality → impeccable review.** `audit` + `polish` + a clean design hook are part of "Done when". They fix quality, not design: any fix that would change an agreed decision needs my approval (AskUserQuestion) first.
 
 ## Design decisions: lots of them, with 4+ options each
 
@@ -63,7 +73,7 @@ Once agreed, write a **self-contained** plan — the next agent has none of this
 3. **Feature requirements** — behaviour, data, permissions, validation, edge cases, every UI state, out of scope.
 4. **Files to touch** — real paths, what changes in each (new vs edited). Include schema/types/Zod, docs and `.env.example` if they're affected (per repo CLAUDE.md).
 5. **Steps** — numbered, ordered, each a bounded action.
-6. **Done when** — acceptance checks, the repo's quality gate (typecheck/lint/test/build), mock-vs-app comparison, and the UI handback (before/after screenshots Artifact) from the global CLAUDE.md. Before shots are taken before the first UI edit.
+6. **Done when** — acceptance checks, the repo's quality gate (typecheck/lint/test/build), mock-vs-app comparison, `/impeccable audit` (no P0/P1 left) + `/impeccable polish` on the changed UI, design-hook findings fixed or justified, an optional `/impeccable live` fine-tune pass on the real pages (rules in "Impeccable: how it fits", copied into the plan), and the UI handback (before/after screenshots Artifact) from the global CLAUDE.md. Before shots are taken before the first UI edit.
 7. **Repo + branch** — repo path and the base branch to start from.
 
 Save it as a Markdown file in the session's scratchpad directory (`ui-plan-<slug>.md`), then give it to me as **one ready-to-paste prompt** in a single fenced block — the full plan inline (not just a file path, since a new chat may not see this session's files), opening with a line like "Build this UI feature. Follow the plan exactly:".
