@@ -73,6 +73,13 @@ Facts marked "assumed" are always confirmed before they're entered as a declarat
    Record each event ID in `bills.md`.
 7. **Sync**: rewrite the Sheet tabs from the markdown files. The Artifact (a Data dashboard) reads the Ledger and Quotes tabs live, so it needs no republish.
 8. **Report**: terminal table with due items, current vs best option, saving and next action, plus the Artifact link.
+9. **After the user signs up or cancels** anything: read the confirmation page in the browser pane and/or the confirmation email (Gmail), then record in `bills.md` + Sheet Ledger:
+   - provider, product, policy/account number, start date and renewal/end date
+   - cost (deposit, monthly amount, annual total), payment method and finance provider
+   - cover limits and excesses, cooling-off end, how to cancel/contact (phone, portal URL)
+   - for a cancellation: cancellation ref, effective date, refund due and when
+
+   Add the renewal reminder (step 6) and mark the old item cancelled. Save policy document links in the quote/notes file.
 
 Monthly nudge: a recurring calendar event on the 1st at 18:00 reminds the user to run `/bills-review`. Create it on first run if missing.
 
