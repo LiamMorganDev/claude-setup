@@ -56,6 +56,7 @@ Third-party mod (cloned, git-ignored): [filetree](https://github.com/data-goblin
 |---|---|
 | [`ui-build`](skills/ui-build/SKILL.md) | Full UI flow: grill → design guidance → Artifact options → build plan |
 | [`ci-watch`](skills/ci-watch/SKILL.md) | Watches GitHub Actions after a push to `main`; fixes failures (max 2 attempts) |
+| [`bills-review`](skills/bills-review/SKILL.md) | Bills/insurance review: Gmail renewal scan, ledger + reusable household profile (no repeat form filling), like-for-like quotes in the browser, reminders. Private data stays local |
 | [`/commit`](commands/commit.md) | Reviews diff, bumps patch version, writes message + `CHANGELOG.md`; never a Claude co-author |
 | [`/self-review`](commands/self-review.md) | Harsh review of the latest work, fixes, runs the quality gate |
 | [`/ui`](commands/ui.md), [`/ui-proto`](commands/ui-proto.md) | UI options Artifact before any component code |
