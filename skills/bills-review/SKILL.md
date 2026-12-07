@@ -60,6 +60,7 @@ Facts marked "assumed" are always confirmed before they're entered as a declarat
    - how it's paid
    
    Mark unknowns `?`, and new items `NEW`. List what's due in the next 60 days.
+   If `notes.md` names a local bank-data folder, also list recurring debits from it (direct debits, card subscriptions, PayPal). Bank data finds bills Gmail misses (council tax, mortgage, loans, second phone lines).
 3. **Verify** dates and prices in the provider account. Emails can be wrong, e.g. an estimated vs actual renewal date.
 4. **Research** current deals (web search) for each due item; note sources.
 5. **Quote** in the browser for due insurance on MoneySuperMarket and Compare the Market (prices differ: CTM applied a Clubcard price MSM didn't). Direct Line is now listed on MSM; quote an insurer direct only if it is on neither site. Log in so details prefill. Save each to `quotes/`. Broadband/energy/mobile: provider new-customer prices + one comparison site.
