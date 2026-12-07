@@ -20,7 +20,8 @@ Source of truth: `~/.claude/bills/` (private: never commit, never copy into this
 
 Copies (refreshed at the end of every run, full refs included, private to the user):
 - **Google Sheet** "Bills" (ID in `notes.md`), tabs `Ledger`, `Quotes`, `Profile`. Create it on first run if missing; never share it.
-- **Artifact** (URL in `notes.md`): a Data dashboard reading the Sheet live, showing due soon, latest quotes, the full ledger and quote history. Private.
+- **Artifact** (URL in `notes.md`): a Data dashboard reading the Sheet live, showing monthly/annual totals, cost by category, needs-attention cards, due soon, latest quotes, the full ledger and quote history. Private.
+  Ledger tab columns: Bill, Provider, Ref, Cost, Renews / ends, Notes, **£/mo** (number, monthly equivalent), **Category** (Home, Debt, Utilities, Insurance, Car, Subscriptions, Kids, Other), **Status** (Action, Watch, OK, Cancelled, None). Keep the last three filled on every sync: the dashboard charts from them.
 
 ### Saving facts (goal: never re-type the same form answer twice)
 - Any household fact the user gives that a future quote/form could need goes into `profile.md` immediately, then into the Sheet `Profile` tab at the end of the run.
