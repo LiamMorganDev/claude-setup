@@ -91,7 +91,7 @@ Monthly nudge: a recurring calendar event on the 1st at 18:00 reminds the user t
   - Duplicate hidden inputs: use `>> visible=true`.
   - Job and industry are autocomplete lists: pick the closest match and record it.
   - Date picker: click `button[aria-label^="<Weekday>, <D> <Month> <YYYY>"]`.
-- Swinton: cancellation is by phone only. The portal's "I'd like to cancel" shows a number, and live chat is office hours only.
+- Swinton: cancel by live chat (weekday and Saturday office hours) or phone; there's no email route. The portal's "I'd like to cancel" only shows a phone number.
 - Car insurance quotes are cheapest 21–26 days before renewal. Home insurance has a 14-day cooling-off period. Loyalty pricing (charging renewers more than new customers) has been banned since 2022, but haggling still works.
 
 ## TODO (grow as we go)
