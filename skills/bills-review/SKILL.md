@@ -20,7 +20,7 @@ Source of truth: `~/.claude/bills/` (private: never commit, never copy into this
 
 Copies (refreshed at the end of every run, full refs included, private to the user):
 - **Google Sheet** "Bills" (ID in `notes.md`), tabs `Ledger`, `Quotes`, `Profile`. Create it on first run if missing; never share it.
-- **Artifact** (URL in `notes.md`): a Data dashboard reading the Sheet live, showing monthly/annual totals, cost by category, needs-attention cards, due soon, latest quotes, the full ledger and quote history. Private.
+- **Artifact** (URL in `notes.md`): a Data dashboard reading the Sheet live, showing monthly/annual totals, a category bar, a treemap of every bill, needs-attention cards, a 5-year timeline and the full ledger. Private.
   Ledger tab columns: Bill, Provider, Ref, Cost, Renews / ends, Notes, **£/mo** (number, monthly equivalent), **Category** (Home, Debt, Utilities, Insurance, Car, Subscriptions, Kids, Other), **Status** (Action, Watch, OK, Cancelled, None). Keep the last three filled on every sync: the dashboard charts from them.
 
 ### Saving facts (goal: never re-type the same form answer twice)
