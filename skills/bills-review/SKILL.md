@@ -92,6 +92,8 @@ Monthly nudge: a recurring calendar event on the 1st at 18:00 reminds the user t
   - Job and industry are autocomplete lists: pick the closest match and record it.
   - Date picker: click `button[aria-label^="<Weekday>, <D> <Month> <YYYY>"]`.
 - Swinton: cancel by live chat (weekday and Saturday office hours) or phone; there's no email route. The portal's "I'd like to cancel" only shows a phone number.
+- MyAviva: Akamai blocks the T3 pane login ("Access Denied" at MFA). Use the browser-use CLI, which drives the user's real Chrome; the user logs in there.
+- Protection (life, critical illness, income protection): look for existing policies and old adviser quotes in Gmail first. A guaranteed-premium policy bought young is rarely worth replacing; look for gaps instead.
 - Car insurance quotes are cheapest 21–26 days before renewal. Home insurance has a 14-day cooling-off period. Loyalty pricing (charging renewers more than new customers) has been banned since 2022, but haggling still works.
 
 ## TODO (grow as we go)
