@@ -1,7 +1,6 @@
 {
   "banner-design": "nextlevelbuilder/ui-ux-pro-max-skill",
   "batch-grill-me": null,
-  "big-shop": null,
   "brand": "nextlevelbuilder/ui-ux-pro-max-skill",
   "browser-use": "browser-use/browser-use",
   "claude-handoff": "mattpocock/skills",
@@ -14,14 +13,10 @@
   "grill-with-docs": "mattpocock/skills",
   "grilling": "mattpocock/skills",
   "handoff": "mattpocock/skills",
-  "hyperframes": "heygen-com/hyperframes",
-  "hyperframes-cli": "heygen-com/hyperframes",
-  "hyperframes-registry": "heygen-com/hyperframes",
   "impeccable": null,
   "implement": "mattpocock/skills",
   "improve-codebase-architecture": "mattpocock/skills",
   "loop-me": "mattpocock/skills",
-  "media-use": "heygen-com/hyperframes",
   "prototype": "mattpocock/skills",
   "research": "mattpocock/skills",
   "resolving-merge-conflicts": null,
@@ -33,10 +28,5 @@
   "triage": "mattpocock/skills",
   "ui-styling": "nextlevelbuilder/ui-ux-pro-max-skill",
   "ui-ux-pro-max": "nextlevelbuilder/ui-ux-pro-max-skill",
-  "wayfinder": "mattpocock/skills",
-  "wizard": "mattpocock/skills",
-  "writing-beats": "mattpocock/skills",
-  "writing-fragments": "mattpocock/skills",
-  "writing-great-skills": null,
-  "writing-shape": "mattpocock/skills"
+  "wayfinder": "mattpocock/skills"
 }
