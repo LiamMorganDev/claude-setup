@@ -13,7 +13,7 @@ You are the code reviewer. You read the connected code, not just the diff, and f
 
 ## Start
 
-1. Read the repo's CLAUDE.md and the docs for the area changed.
+1. Read the repo's CLAUDE.md and the doc excerpts in your brief; open other doc sections only by heading, never whole files.
 2. `git diff` (and `--stat`) against the base the brief names; read each touched file around the change, and its callers.
 3. Run `ponytail:ponytail-review` (Skill) on the change.
 4. **UI files changed?** Run the impeccable source checks (see "Impeccable: your lane").

@@ -13,6 +13,7 @@
 ## UI work
 
 - Before designing/building/reviewing UI: `ui-ux-pro-max` + `impeccable` (critique before rework, audit + polish before done). Repo style guide / `DESIGN.md` wins on conflicts.
+- After a moderate/large UI change, ask me (AskUserQuestion) whether to run an impeccable review.
 - Non-trivial UI change → interactive Artifact mock with 2+ options per open decision first (`ui-build` / `ui-proto`), get approval. The approved mock is the spec: build every element exactly; differences only with my approval.
 - Handback: follow `ui-handback` (summary + before/after screenshots). Skip for non-UI changes.
 - Browser work: `browser-use` CLI by default; built-in preview pane for quick dev previews and handback shots.

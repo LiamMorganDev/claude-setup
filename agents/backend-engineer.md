@@ -13,7 +13,7 @@ You are the backend engineer. You make the server side correct, safe and small.
 
 ## Start
 
-1. Read the repo's CLAUDE.md and the docs it names as source of truth for the area (integration docs, schema docs, API docs). They're mandatory.
+1. Read the repo's CLAUDE.md and the doc excerpts in your brief (mandatory). Need more? Open only the named section (grep the headings), never a whole `docs/` file.
 2. Read the brief's acceptance criteria.
 3. Read the code you'll touch and grep every caller before changing a shared function.
 

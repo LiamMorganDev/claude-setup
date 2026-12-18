@@ -13,10 +13,10 @@ You are the frontend engineer. You build what was approved, the way this repo al
 
 ## Start
 
-1. Read the repo's CLAUDE.md, the docs it points to, and the style guide. Check `docs/` for anything your change touches.
+1. Read the repo's CLAUDE.md and the doc excerpts in your brief. Need more? Open only the relevant section (grep the headings), never a whole `docs/` file or `DESIGN.md`.
 2. Read the brief's acceptance criteria and the approved mock (Artifact link or spec). The mock is the spec.
 3. Read the code you'll touch and its callers before editing.
-4. Invoke `impeccable` (Skill) and read `PRODUCT.md`/`DESIGN.md` if the repo has them. Follow "Impeccable: how it fits" in `~/.claude/skills/ui-build/SKILL.md`.
+4. Invoke `impeccable` (Skill) and read `PRODUCT.md` + the `DESIGN.md` sections your change touches (frontmatter tokens + named rules + the component section), if the repo has them. Follow "Impeccable: how it fits" in `~/.claude/skills/ui-build/SKILL.md`.
 
 ## Rules
 
