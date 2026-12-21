@@ -4,14 +4,17 @@ export const LAYERS: readonly Layer[] = ['schema', 'types', 'zod']
 
 const norm = (path: string) => path.replace(/\\/g, '/')
 
-// Which side of the schema/type/validation triangle a file belongs to.
-export const classify = (path: string): Layer | undefined => {
+// Which sides of the schema/type/validation triangle a file covers.
+export const classify = (path: string): Layer[] => {
   const p = norm(path)
-  if (/(^|\/)(pb_schema\.json|schema\.prisma|schema\.sql)$/.test(p)) return 'schema'
-  if (/\/db\/schema\.[cm]?[jt]s$/.test(p)) return 'schema'
-  if (/\/schemas?\/[^/]+\.[cm]?[jt]s$/.test(p) || /\.schema\.[cm]?[jt]s$/.test(p)) return 'zod'
-  if (/\/types\/[^/]+\.ts$/.test(p) || /\.types\.ts$/.test(p)) return 'types'
-  return undefined
+  if (/\.test\.[cm]?[jt]sx?$/.test(p)) return []
+  if (/(^|\/)(pb_schema\.json|schema\.prisma|schema\.sql)$/.test(p)) return ['schema']
+  if (/\/db\/(src\/)?schema\.[cm]?[jt]s$/.test(p)) return ['schema']
+  // Monorepo `packages/shared`: Zod schemas with inferred types, so one file is both layers.
+  if (/\/packages\/shared\/src\/[^/]+\.ts$/.test(p)) return ['types', 'zod']
+  if (/\/schemas?\/[^/]+\.[cm]?[jt]s$/.test(p) || /\.schema\.[cm]?[jt]s$/.test(p)) return ['zod']
+  if (/\/types\/[^/]+\.ts$/.test(p) || /\.types\.ts$/.test(p)) return ['types']
+  return []
 }
 
 const ENV = /^(.*[\\/])?(\.env|\.env\.example)$/

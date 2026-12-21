@@ -37,18 +37,19 @@ export const register: Register = on => {
       }
     }
 
-    const layer = classify(path)
-    if (layer) {
+    const layers = classify(path)
+    if (layers.length) {
       const before = await read($, lockstep)
-      const touched: Layer[] = before.touched.includes(layer) ? before.touched : [...before.touched, layer]
+      const touched: Layer[] = [...new Set([...before.touched, ...layers])]
       const isComplete = LAYERS.every(l => touched.includes(l))
       await update($, lockstep, () =>
         isComplete ? EMPTY : { touched, files: [...new Set([...before.files, baseName(path)])] },
       )
-      if (!isComplete && before.touched.length === 0) {
+      // A file covering two layers (packages/shared) is often edited alone: it counts, but never nags.
+      if (!isComplete && before.touched.length === 0 && layers.length === 1) {
         const missing = LAYERS.filter(l => !touched.includes(l)).join(' + ')
         notes.push(
-          `lockstep-guards: ${layer} layer changed (${baseName(path)}). User rule: DB schema, types and Zod ` +
+          `lockstep-guards: ${layers[0]} layer changed (${baseName(path)}). User rule: DB schema, types and Zod ` +
             `validation change together. Update ${missing} in this same change, or say why not.`,
         )
       }

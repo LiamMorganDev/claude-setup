@@ -8,11 +8,14 @@ const FILES: Record<string, string> = {
 }
 
 test('classifies schema, types and zod files', () => {
-  expect(classify('C:\\repo\\pb_schema.json')).toBe('schema')
-  expect(classify('/repo/shared/types/collections.ts')).toBe('types')
-  expect(classify('/repo/shared/schemas/user.ts')).toBe('zod')
-  expect(classify('/repo/src/db/schema.ts')).toBe('schema')
-  expect(classify('/repo/src/app.tsx')).toBe(undefined)
+  expect(classify('C:\\repo\\pb_schema.json')).toEqual(['schema'])
+  expect(classify('/repo/shared/types/collections.ts')).toEqual(['types'])
+  expect(classify('/repo/shared/schemas/user.ts')).toEqual(['zod'])
+  expect(classify('/repo/src/db/schema.ts')).toEqual(['schema'])
+  expect(classify('/repo/packages/db/src/schema.ts')).toEqual(['schema'])
+  expect(classify('/repo/packages/shared/src/profile.ts')).toEqual(['types', 'zod'])
+  expect(classify('/repo/packages/shared/src/profile.test.ts')).toEqual([])
+  expect(classify('/repo/src/app.tsx')).toEqual([])
 })
 
 test('env diff ignores values, catches missing keys and order', () => {
@@ -45,4 +48,15 @@ test('schema edit nudges once and stays quiet until the change is complete', asy
   await edit('/repo/shared/schemas/collections.ts')
   const again = await edit('/repo/pb_schema.json')
   expect(again.context?.join('\n')).toMatch(/Update types \+ zod/)
+})
+
+test('packages/shared never nags by itself and completes a schema edit', async ($, on) => {
+  on('tool.call', () => ({ result: {} as never }))
+  const edit = (file_path: string) =>
+    $.tool.call({ tool: 'Write', file_path, content: '' } as never)
+
+  expect((await edit('/repo/packages/shared/src/slug.ts')).context).toBe(undefined)
+  expect((await edit('/repo/packages/db/src/schema.ts')).context).toBe(undefined)
+  const next = await edit('/repo/packages/db/src/schema.ts')
+  expect(next.context?.join('\n')).toMatch(/Update types \+ zod/)
 })
