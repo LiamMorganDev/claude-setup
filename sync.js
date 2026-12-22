@@ -10,7 +10,8 @@ const { execFileSync } = require('child_process')
 const ROOT = path.join(__dirname, 'mods')
 const MARKET = path.join(__dirname, '.claude-plugin', 'marketplace.json')
 const SETTINGS = path.join(os.homedir(), '.claude', 'settings.json')
-const INSTALLED = path.join(os.homedir(), '.claude', 'plugins', 'installed_plugins.json')
+// each account installs its own plugins; the install below runs with the same CLAUDE_CONFIG_DIR
+const INSTALLED = path.join(process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude'), 'plugins', 'installed_plugins.json')
 const readJson = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return fallback } }
 
 // per-machine opt-outs, e.g. { "skipMods": ["dracula-skin"] } (never committed)
@@ -117,5 +118,18 @@ for (const rel of links) {
   try { fs.lstatSync(dest); exists = true } catch {}
   if (!exists) {
     try { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.symlinkSync(path.join(__dirname, rel), dest, 'junction') } catch {}
+  }
+}
+
+// 7. other accounts on this machine (~/.claude_<name>) share this setup through links, so all of
+// them behave the same; anything that already exists there is left alone
+const SHARED = ['CLAUDE.md', 'settings.json', 'keybindings.json', 'agents', 'agent-memory', 'commands', 'skills', 'output-styles', 'themes']
+const accounts = fs.readdirSync(os.homedir(), { withFileTypes: true }).filter(d => d.isDirectory() && d.name.startsWith('.claude_'))
+for (const account of accounts) {
+  for (const rel of SHARED) {
+    const src = path.join(os.homedir(), '.claude', rel)
+    const dest = path.join(os.homedir(), account.name, rel)
+    // symlinkSync throws when dest exists, statSync when this machine has no such file: both mean skip
+    try { fs.symlinkSync(src, dest, fs.statSync(src).isDirectory() ? 'junction' : 'file') } catch {}
   }
 }

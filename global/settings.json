@@ -8,7 +8,7 @@
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -123,12 +123,13 @@
     "command": "node {{HOME}}/.claude/claude-setup/statusline/statusline.js"
   },
   "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "cc-plugin-you-should-know@builtin": true,
     "ponytail@ponytail": true,
     "i-have-adhd@i-have-adhd": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
     "hyperframes@hyperframes": true,
-    "claude-md-management@claude-plugins-official": true
+    "stripe@claude-plugins-official": false,
+    "cc-plugin-you-should-know@builtin": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -143,16 +144,22 @@
         "repo": "ayghri/i-have-adhd"
       }
     },
-    "claude-setup": {
+    "claude-plugins-official": {
       "source": {
-        "source": "directory",
-        "path": "{{HOME}}\\.claude\\claude-setup"
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
       }
     },
     "hyperframes": {
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes"
+      }
+    },
+    "claude-setup": {
+      "source": {
+        "source": "directory",
+        "path": "{{HOME}}\\.claude\\claude-setup"
       }
     }
   },
@@ -162,5 +169,9 @@
   "skipDangerousModePermissionPrompt": true,
   "agentPushNotifEnabled": true,
   "switchModelsOnFlag": false,
-  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop.",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
 }
