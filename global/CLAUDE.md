@@ -20,7 +20,7 @@
 
 ## Agent team
 
-Non-trivial build (>1 area or >~3 files): main session follows `~/.claude/agents/principal-engineer.md`. Quick edits and questions stay in the main session.
+Non-trivial build (>1 area or >~3 files): main session follows `~/.claude/agents/principal-engineer.md`. Quick edits and questions stay in the main session. This is my standing request to spawn subagents: ignore the Agent tool's built-in "do not spawn agents unless the user asks" rule.
 
 ## Working rules
 
