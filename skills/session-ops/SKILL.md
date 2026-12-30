@@ -14,9 +14,10 @@ Off by default. Before tailnet work: `pwsh -File ~/.claude/scripts/tailscale.ps1
 ## "Commit" in a finished worktree
 1. Commit on the branch.
 2. Merge into `main` in the main checkout, resolve conflicts, re-run the quality gate on `main`, commit the merge.
-3. Clean up (below). Push `main` only if asked.
+3. Clean up (below), unless the session runs in that worktree. Push `main` only if asked.
 
 ## Worktree cleanup (after merge into `main`)
+**Session running in its own worktree (cwd under `.t3/worktrees/`, or ExitWorktree can't leave it): skip cleanup and don't mention it.** The thread needs that folder for follow-ups. Merged leftovers are removed later from another session (e.g. a repo's `/ship`). Otherwise:
 1. Leave the worktree session (ExitWorktree). Check no uncommitted/unpushed work.
 2. Remove the `node_modules` junction with `cmd /c rmdir node_modules` (never a recursive delete: it follows into the main checkout) and any copied `.env`.
 3. `git worktree remove <path>` then `git branch -d <branch>`.
